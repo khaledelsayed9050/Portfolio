@@ -350,6 +350,17 @@ button.thumb:hover img{transform:translateY(-4px)}
 @keyframes csIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cs-acc[open] p{animation:none}}
 .cs-note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.cs-bpmn{margin-top:20px;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:20px;scroll-margin-top:80px}
+.bp-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
+.bp-head .bp-t{max-width:720px}
+.bp-head h3{font-family:var(--f-display);font-size:22px;line-height:1.2;margin:6px 0 8px}
+.bp-head p{margin:0;color:var(--muted)}
+.bp-label{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:3px;padding:2px 8px}
+.bp-els{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0}
+.bp-fig{display:block;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px;cursor:zoom-in;overflow:hidden}
+.bp-fig img{display:block;width:100%;height:auto}
+.bp-fig:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bp-hint{font-size:13px;color:var(--muted);margin:10px 0 0}
 @media (max-width:900px){.cs{grid-template-columns:1fr}}
 @media (max-width:560px){.cs-text .sar{grid-template-columns:1fr;gap:2px}.cs-text .sar dd{margin-bottom:10px}}
 @media (max-width:900px){.langs{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -772,6 +783,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <p class="cs-note" data-i18n="csNote">Diagram redrawn from my original draw.io concept; project names are anonymised.</p>
     </div>
   </div>
+  <div class="cs-bpmn" id="bpmn">
+    <div class="bp-head">
+      <div class="bp-t">
+        <span class="bp-label">BPMN 2.0</span>
+        <h3 data-i18n="bpH">The new process as a BPMN 2.0 model</h3>
+        <p data-i18n="bpP">The “After” state above, modelled end to end in BPMN 2.0 with draw.io: from the client’s new feature in DevStack to the delivered release. It shows who does what in which tool – sync plugin, Product Owner, developers and project manager in Jira, development in Bitbucket and testing in Polarion.</p>
+      </div>
+      <a class="btn primary sm" id="bpOpen" href="bpmn/polarion-jira-bpmn-en.svg" target="_blank" rel="noopener"><span data-i18n="bpOpen">Open full size</span><span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="bp-els" data-i18n="bpEls"><li class="chip">2 pools · lanes per tool and role</li><li class="chip">Message flows</li><li class="chip">Message events</li><li class="chip">Exclusive gateways</li><li class="chip">Multi-instance task</li><li class="chip">Data objects</li><li class="chip">Text annotations</li></ul>
+    <a class="bp-fig" id="bpFig" href="bpmn/polarion-jira-bpmn-en.svg" target="_blank" rel="noopener" aria-describedby="bpHint"><img id="bpImg" src="bpmn/polarion-jira-bpmn-en.svg" width="2482" height="1142" loading="lazy" alt="BPMN 2.0 collaboration diagram: client pool (DevStack) and supplier pool with lanes for the sync plugin, Product Owner, developers and project manager in Jira, developers in Bitbucket and testers in Polarion"></a>
+    <p class="bp-hint" id="bpHint" data-i18n="bpHint">Click the diagram to open it full size and zoom in.</p>
+  </div>
 </section>
 
 <!-- WORK SAMPLES -->
@@ -1083,7 +1107,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div class="toolgrp" style="--g:var(--g3)">
       <div class="tg-head"><span class="tg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/><path d="M6.5 9v4.5h11V15"/></svg></span><h3 data-i18n="g3">Process modelling</h3></div>
-      <ul><li class="tool"><b>Vi</b>Visio</li><li class="tool"><b>dr</b>draw.io</li></ul>
+      <ul><li class="tool"><b>Vi</b>Visio</li><li class="tool"><b>dr</b>draw.io</li><li class="tool"><b>BP</b>BPMN 2.0</li></ul>
     </div>
     <div class="toolgrp" style="--g:var(--g4)">
       <div class="tg-head"><span class="tg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 data-i18n="g4">Quality &amp; ALM</h3></div>
@@ -1277,6 +1301,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     csAt:"Ich habe ein neues Anforderungskonzept entworfen: Ein Plugin synchronisiert Features direkt von DevStack in unser Projekt-Jira. Anforderungen, User Stories und Baselines liegen jetzt in Jira. Polarion wird nur noch für das Testen genutzt: Testfälle werden synchronisiert, Testläufe und Protokolle bleiben dort.",
     csRt:"Die Polarion-Lizenzen sanken von rund 800 auf rund 580 (−220, −27 %), weil nur noch das Testteam Polarion braucht. Dazu: ein Sync statt zwei, ein Werkzeug für alle Entwickler und weniger manueller Aufwand.",csK:"weniger Polarion-Lizenzen (800 → 580)",
     csNote:"Diagramm nach meinem ursprünglichen draw.io-Konzept neu gezeichnet; Projektnamen sind anonymisiert.",
+    bpH:"Der neue Prozess als BPMN-2.0-Modell",bpP:"Der Nachher-Zustand oben, durchgängig in BPMN 2.0 mit draw.io modelliert: vom neuen Feature des Kunden in DevStack bis zum gelieferten Release. Das Modell zeigt, wer was in welchem Tool macht – Sync-Plugin, Product Owner, Entwickler und Projektleiter in Jira, Entwicklung in Bitbucket und Test in Polarion.",bpOpen:"Vollbild öffnen",bpHint:"Klicken Sie auf das Diagramm, um es in voller Größe zu öffnen und hineinzuzoomen.",bpEls:'<li class="chip">2 Pools · Lanes je Tool und Rolle</li><li class="chip">Nachrichtenflüsse</li><li class="chip">Nachrichtenereignisse</li><li class="chip">Exklusive Gateways</li><li class="chip">Mehrfachinstanz-Task</li><li class="chip">Datenobjekte</li><li class="chip">Textanmerkungen</li>',
     email:"E-Mail",write:"Schreiben Sie mir",copy:"E-Mail kopieren",copied:"Kopiert",cvDe:"Lebenslauf (Deutsch)"
   };
   var EN={copied:"Copied",mailFallback:"No mail app opened? The address khaled.elsayed9050@gmail.com is copied – paste it into your email."};
@@ -1516,13 +1541,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     hbars('crs','cr',['a','r','j'],cc,N);
   }
 
+  function renderBpmn(){
+    var f='bpmn/polarion-jira-bpmn-'+(lang==='de'?'de':'en')+'.svg';
+    ['bpOpen','bpFig'].forEach(function(id){var a=$(id);if(a)a.href=f;});
+    var im=$('bpImg');if(im&&im.getAttribute('src')!==f)im.src=f;
+  }
   function setLang(l){
     lang=l;document.documentElement.lang=l;
     document.querySelectorAll('[data-i18n]').forEach(function(n){n.innerHTML=t(n.getAttribute('data-i18n'));});
     $('cvBtn').href=l==='de'?'https://khaledelsayed9050.github.io/Portfolio/Portfolio/CV/Khaled_Elsayed_CV.html#de':'https://khaledelsayed9050.github.io/Portfolio/Portfolio/CV/Khaled_Elsayed_CV.html#en';
     $('lang-en').setAttribute('aria-pressed',l==='en'?'true':'false');
     $('lang-de').setAttribute('aria-pressed',l==='de'?'true':'false');
-    renderSteps();renderCareer();renderDash();renderCase();
+    renderSteps();renderCareer();renderDash();renderCase();renderBpmn();
     try{localStorage.setItem('kel-lang',l);}catch(e){}
   }
   $('lang-en').addEventListener('click',function(){setLang('en');});
@@ -1619,9 +1649,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   });
 
   var saved='en';try{saved=localStorage.getItem('kel-lang')||'en';}catch(e){}
+  try{var ql=new URLSearchParams(location.search).get('lang');if(ql==='de'||ql==='en')saved=ql;}catch(e){}
   setLang(saved==='de'?'de':'en');
   var h=(location.hash||'').slice(1);
   if(h==='process'||h==='project'||h==='scrum'||h==='ai'){show(h);$('samples').scrollIntoView({block:'start'});}
+  if(h==='bpmn'&&$('bpmn')){setTimeout(function(){$('bpmn').scrollIntoView({block:'start'});},0);}
 })();
 </script>
 
@@ -2024,8 +2056,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
                de:"Projektmanager mit über 4 Jahren Erfahrung in der Steuerung von IT- und Automotive-Softwareprojekten von der Planung bis zur Lieferung: 10+ internationale Projekte für Volkswagen, Porsche und Audi und 15+ Projekte für deren HMI-Softwareprodukt. Termine, Budgets, Risiken und Stakeholder sind meine tägliche Arbeit. Unten finden Sie meine Ergebnisse und ein komplettes Projektbeispiel vom Charter bis zur Retrospektive."}},
     pr:{tab:"process",kpi:[3,0,1,2,4],cases:[1,0,3,2],fitK:[3,0,1],fitC:[1,0],
         role:{en:"Process Manager · Lean Six Sigma Green Belt",de:"Prozessmanager · Lean Six Sigma Green Belt"},
-        intro:{en:"Process manager with 4+ years of experience analysing, modelling and digitalising business processes: 25+ processes optimised, delivery time cut by 20% and the release process made 30% faster. I work with ASPICE, Lean Six Sigma, Jira, Confluence, Visio and draw.io. Below are my process workflows and own work samples.",
-               de:"Prozessmanager mit über 4 Jahren Erfahrung in Analyse, Modellierung und Digitalisierung von Geschäftsprozessen: 25+ Prozesse optimiert, Lieferzeit um 20 % gekürzt und Release-Prozess 30 % schneller. Ich arbeite mit ASPICE, Lean Six Sigma, Jira, Confluence, Visio und draw.io. Unten finden Sie meine Prozess-Workflows und eigene Arbeitsproben."}},
+        intro:{en:"Process manager with 4+ years of experience analysing, modelling and digitalising business processes: 25+ processes optimised, delivery time cut by 20% and the release process made 30% faster. I work with ASPICE, Lean Six Sigma, BPMN 2.0, Jira, Confluence, Visio and draw.io. Below are my process workflows and own work samples.",
+               de:"Prozessmanager mit über 4 Jahren Erfahrung in Analyse, Modellierung und Digitalisierung von Geschäftsprozessen: 25+ Prozesse optimiert, Lieferzeit um 20 % gekürzt und Release-Prozess 30 % schneller. Ich arbeite mit ASPICE, Lean Six Sigma, BPMN 2.0, Jira, Confluence, Visio und draw.io. Unten finden Sie meine Prozess-Workflows und eigene Arbeitsproben."}},
     sm:{tab:"scrum",kpi:[4,1,0,2,3],cases:[0,1,3,2],fitK:[4,1],fitC:[0],
         role:{en:"Scrum Master · Agile Coach",de:"Scrum Master · Agile Coach"},
         intro:{en:"In my last role I worked as Scrum Master and agile coach for a development team of an infotainment HMI product: 2-week Sprints, PI Planning every quarter, coaching the team and the Product Owner and removing impediments. I am preparing for the Scrum Master certification. Below is an interactive walk-through of that project.",
